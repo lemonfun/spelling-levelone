@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Uncle Lemon Spelling Quest - Level 1</title>
+  <style>
+    :root{
+      --lemon:#FFD84D;
+      --lemon-dark:#F8B800;
+      --cream:#FFF8D9;
+      --green:#69B578;
+      --pink:#FF8FB3;
+      --blue:#7BC8F6;
+      --ink:#343434;
+      --soft:#ffffff;
+      --bad:#EF5B5B;
+      --good:#36A86B;
+      --shadow: 0 10px 25px rgba(0,0,0,.12);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: "Comic Sans MS", "Trebuchet MS", Arial, sans-serif;
+      background: radial-gradient(circle at top, #fffde9 0%, #fff3ba 45%, #ffe58a 100%);
+      color:var(--ink);
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:stretch;
+      padding:12px;
+    }
+    .app{
+      width:100%;
+      max-width:520px;
+      background:rgba(255,255,255,.72);
+      border:4px solid #fff;
+      border-radius:28px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      min-height:calc(100vh - 24px);
+      display:flex;
+      flex-direction:column;
+    }
+    header{
+      background:linear-gradient(135deg, var(--lemon), #fff08a);
+      padding:18px 16px 14px;
+      text-align:center;
+      border-bottom:4px dashed rgba(255,255,255,.85);
+      position:relative;
+    }
+    .logo{
+      width:74px;height:74px;margin:0 auto 6px;
+      background:#ffe66b;border:4px solid #fff;border-radius:50%;
+      display:flex;align-items:center;justify-content:center;
+      box-shadow:0 6px 0 rgba(248,184,0,.45);
+      font-size:42px;
+      position:relative;
+    }
+    .logo:after{content:"";position:absolute;right:-7px;top:8px;width:20px;height:13px;background:#7cc76d;border-radius:100% 0 100% 0;transform:rotate(20deg)}
+    h1{margin:4px 0 0;font-size:1.55rem;line-height:1.1;letter-spacing:.3px}
+    .subtitle{font-size:.95rem;margin-top:5px;font-weight:bold;color:#725400}
+    main{padding:16px;flex:1;display:flex;flex-direction:column;gap:14px}
+    .card{
+      background:var(--soft);
+      border-radius:24px;
+      padding:18px;
+      box-shadow:0 7px 0 rgba(255,204,59,.35), var(--shadow);
+      border:3px solid rgba(255,255,255,.9);
+    }
+    .topline{display:flex;justify-content:space-between;align-items:center;font-weight:bold;font-size:.95rem;margin-bottom:10px;color:#6b5a17}
+    .progress-wrap{height:14px;background:#fff3b8;border-radius:99px;overflow:hidden;border:2px solid #ffe07a;margin:8px 0 4px}
+    .progress{height:100%;width:0%;background:linear-gradient(90deg, var(--green), #9de27a);transition:.3s}
+    .picture{
+      height:150px;
+      border-radius:22px;
+      background:linear-gradient(180deg,#eaf9ff,#ffffff);
+      display:flex;align-items:center;justify-content:center;
+      font-size:82px;
+      border:3px dashed #bde8ff;
+      margin-bottom:14px;
+    }
+    .instruction{text-align:center;font-weight:bold;font-size:1.05rem;margin-bottom:12px}
+    .bank-title{font-weight:bold;margin-bottom:8px;color:#5d520e}
+    .word-bank{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px}
+    .word-chip{
+      background:#fff9d7;
+      border:2px solid #ffdf65;
+      border-radius:16px;
+      padding:11px 8px;
+      text-align:center;
+      font-size:1.02rem;
+      font-weight:bold;
+      box-shadow:0 3px 0 #f3c63c;
+      user-select:none;
+    }
+    input{
+      width:100%;padding:15px 14px;border-radius:18px;border:3px solid #ffd957;
+      font-size:1.15rem;text-align:center;font-weight:bold;outline:none;background:#fffef3;
+    }
+    input:focus{border-color:#ffbd3f;box-shadow:0 0 0 4px rgba(255,216,77,.35)}
+    button{
+      width:100%;border:0;border-radius:18px;padding:15px 16px;font-size:1.05rem;font-weight:900;
+      color:#fff;background:linear-gradient(180deg,#75c96e,#43a65d);box-shadow:0 6px 0 #2f7e45;cursor:pointer;margin-top:12px;
+      font-family:inherit;
+    }
+    button:active{transform:translateY(3px);box-shadow:0 3px 0 #2f7e45}
+    button.secondary{background:linear-gradient(180deg,#ff9ab9,#ff6f9f);box-shadow:0 6px 0 #cf4671}
+    button.secondary:active{box-shadow:0 3px 0 #cf4671}
+    .feedback{margin-top:12px;border-radius:18px;padding:13px;text-align:center;font-weight:bold;display:none}
+    .feedback.good{display:block;background:#e5fff0;color:#167341;border:2px solid #7edda1}
+    .feedback.bad{display:block;background:#fff0ef;color:#b93636;border:2px solid #ffa09c}
+    .small{font-size:.88rem;color:#705f1c;text-align:center;margin-top:6px;line-height:1.35}
+    .hidden{display:none!important}
+    .start{text-align:center}
+    .start .big{font-size:4.6rem;margin:8px 0}
+    .rules{background:#fff9db;border:2px dashed #ffd452;border-radius:18px;padding:13px;text-align:left;line-height:1.45;font-weight:bold;margin:14px 0}
+    .report-title{text-align:center;font-size:1.7rem;margin:4px 0 8px}
+    .score{text-align:center;font-size:1.25rem;font-weight:bold;background:#fff7c9;border-radius:18px;padding:12px;margin:8px 0 14px;border:2px solid #ffda61}
+    table{width:100%;border-collapse:separate;border-spacing:0 8px;font-size:.88rem}
+    th{font-size:.75rem;text-align:left;color:#6d5d16;padding:0 6px}
+    td{background:#fff9dd;padding:9px 6px;font-weight:bold}
+    td:first-child{border-radius:12px 0 0 12px}
+    td:last-child{border-radius:0 12px 12px 0}
+    .right{color:var(--good)}.wrong{color:var(--bad)}
+    .footer-note{text-align:center;font-size:.82rem;margin-top:auto;padding:8px 12px 15px;color:#7b6818;font-weight:bold}
+    @media(max-width:380px){
+      h1{font-size:1.35rem}.picture{height:132px;font-size:72px}.word-chip{font-size:.94rem;padding:10px 5px}main{padding:12px}.card{padding:14px}
+    }
+    @media print{
+      body{background:white;padding:0}.app{box-shadow:none;border:0;max-width:none}.game-only,.start-only{display:none!important}.hidden{display:block!important}button{display:none}header{border-bottom:2px solid #ddd}.card{box-shadow:none;border:1px solid #ddd}
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="logo">🍋</div>
+      <h1>Uncle Lemon Spelling Quest</h1>
+      <div class="subtitle">Level 1 · Look, Read, Type!</div>
+    </header>
+
+    <main>
+      <section id="startScreen" class="card start start-only">
+        <div class="big">🌻</div>
+        <h2>Ready to Spell?</h2>
+        <div class="rules">
+          1. Look at the picture.<br>
+          2. Read the word bank.<br>
+          3. Type the correct spelling.<br>
+          4. Press Submit.<br><br>
+          You cannot click the answer. You must type it!
+        </div>
+        <button onclick="startGame()">Start Game</button>
+        <div class="small">10 words · Offline game · Mobile friendly</div>
+      </section>
+
+      <section id="gameScreen" class="card hidden game-only">
+        <div class="topline">
+          <span id="qNumber">Question 1 / 10</span>
+          <span id="scoreText">⭐ 0</span>
+        </div>
+        <div class="progress-wrap"><div id="progress" class="progress"></div></div>
+        <div id="picture" class="picture">🌻</div>
+        <div class="instruction">Type the correct spelling from the word bank.</div>
+        <div class="bank-title">Word Bank</div>
+        <div id="wordBank" class="word-bank"></div>
+        <input id="answerInput" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Type here..." />
+        <button id="submitBtn" onclick="submitAnswer()">Submit</button>
+        <button id="nextBtn" class="secondary hidden" onclick="nextQuestion()">Next Word</button>
+        <div id="feedback" class="feedback"></div>
+      </section>
+
+      <section id="reportScreen" class="card hidden">
+        <div class="report-title">🍋 Great Job!</div>
+        <div id="finalScore" class="score"></div>
+        <table>
+          <thead>
+            <tr><th>Picture</th><th>Your Answer</th><th>Correct</th></tr>
+          </thead>
+          <tbody id="reportBody"></tbody>
+        </table>
+        <button onclick="window.print()">Print Report</button>
+        <button class="secondary" onclick="restartGame()">Play Again</button>
+      </section>
+    </main>
+    <div class="footer-note">Uncle Lemon · Spelling practice for happy learners</div>
+  </div>
+
+  <script>
+    const questions = [
+      { emoji:'🌻', answer:'sunflower', bank:['Sunflower','Sunflour','Sunflowr','Sonflower'] },
+      { emoji:'🪶', answer:'feather', bank:['Feather','Fether','Feathur','Feader'] },
+      { emoji:'😂', answer:'laugh', bank:['Laugh','Laff','Laughh','Lagh'] },
+      { emoji:'🚗', answer:'traffic', bank:['Traffic','Trafic','Traffik','Traffec'] },
+      { emoji:'🐬', answer:'dolphin', bank:['Dolphin','Dolfin','Dolphine','Dolphen'] },
+      { emoji:'🍳', answer:'kitchen', bank:['Kitchen','Kichen','Kitchin','Kitchenn'] },
+      { emoji:'🐿️', answer:'squirrel', bank:['Squirrel','Squirl','Squrrel','Squirel'] },
+      { emoji:'⭐', answer:'special', bank:['Special','Spechal','Speical','Speshal'] },
+      { emoji:'📚', answer:'library', bank:['Library','Libary','Librery','Librarry'] },
+      { emoji:'🎁', answer:'surprise', bank:['Surprise','Serprise','Suprise','Surprize'] }
+    ];
+
+    let game = [];
+    let index = 0;
+    let score = 0;
+    let results = [];
+
+    function shuffle(arr){
+      const a = [...arr];
+      for(let i=a.length-1;i>0;i--){
+        const j = Math.floor(Math.random()*(i+1));
+        [a[i],a[j]]=[a[j],a[i]];
+      }
+      return a;
+    }
+
+    function startGame(){
+      game = shuffle(questions).map(q => ({...q, bank: shuffle(q.bank)}));
+      index = 0; score = 0; results = [];
+      document.getElementById('startScreen').classList.add('hidden');
+      document.getElementById('reportScreen').classList.add('hidden');
+      document.getElementById('gameScreen').classList.remove('hidden');
+      showQuestion();
+    }
+
+    function showQuestion(){
+      const q = game[index];
+      document.getElementById('qNumber').textContent = `Question ${index+1} / ${game.length}`;
+      document.getElementById('scoreText').textContent = `⭐ ${score}`;
+      document.getElementById('progress').style.width = `${(index/game.length)*100}%`;
+      document.getElementById('picture').textContent = q.emoji;
+      const bank = document.getElementById('wordBank');
+      bank.innerHTML = '';
+      q.bank.forEach(w => {
+        const div = document.createElement('div');
+        div.className = 'word-chip';
+        div.textContent = w;
+        bank.appendChild(div);
+      });
+      const input = document.getElementById('answerInput');
+      input.value = '';
+      input.disabled = false;
+      input.focus();
+      document.getElementById('feedback').className = 'feedback';
+      document.getElementById('feedback').style.display = 'none';
+      document.getElementById('submitBtn').classList.remove('hidden');
+      document.getElementById('nextBtn').classList.add('hidden');
+    }
+
+    function normalize(s){ return s.trim().toLowerCase(); }
+
+    function submitAnswer(){
+      const q = game[index];
+      const typed = document.getElementById('answerInput').value.trim();
+      if(!typed){
+        const fb = document.getElementById('feedback');
+        fb.className = 'feedback bad';
+        fb.style.display = 'block';
+        fb.innerHTML = 'Please type your answer first.';
+        return;
+      }
+      const correct = normalize(typed) === q.answer;
+      if(correct) score++;
+      results.push({emoji:q.emoji, typed:typed, correct:q.answer, isCorrect:correct});
+      const fb = document.getElementById('feedback');
+      fb.className = correct ? 'feedback good' : 'feedback bad';
+      fb.style.display = 'block';
+      fb.innerHTML = correct ? `✅ Correct! Great spelling!` : `❌ Not quite. Correct answer: <b>${capitalize(q.answer)}</b>`;
+      document.getElementById('answerInput').disabled = true;
+      document.getElementById('submitBtn').classList.add('hidden');
+      document.getElementById('nextBtn').classList.remove('hidden');
+      document.getElementById('scoreText').textContent = `⭐ ${score}`;
+      document.getElementById('progress').style.width = `${((index+1)/game.length)*100}%`;
+    }
+
+    function capitalize(w){ return w.charAt(0).toUpperCase()+w.slice(1); }
+
+    function nextQuestion(){
+      index++;
+      if(index >= game.length){ showReport(); }
+      else showQuestion();
+    }
+
+    function showReport(){
+      document.getElementById('gameScreen').classList.add('hidden');
+      document.getElementById('reportScreen').classList.remove('hidden');
+      document.getElementById('finalScore').innerHTML = `Score: ${score} / ${game.length} ⭐<br><span style="font-size:.9rem">Review all correct spellings below.</span>`;
+      const body = document.getElementById('reportBody');
+      body.innerHTML = '';
+      results.forEach(r => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td style="font-size:1.35rem">${r.emoji}</td><td class="${r.isCorrect?'right':'wrong'}">${escapeHtml(r.typed)}</td><td>${capitalize(r.correct)}</td>`;
+        body.appendChild(tr);
+      });
+    }
+
+    function restartGame(){ startGame(); }
+
+    function escapeHtml(str){
+      return str.replace(/[&<>'"]/g, tag => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[tag]));
+    }
+
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Enter'){
+        const gameVisible = !document.getElementById('gameScreen').classList.contains('hidden');
+        if(gameVisible && !document.getElementById('submitBtn').classList.contains('hidden')) submitAnswer();
+        else if(gameVisible && !document.getElementById('nextBtn').classList.contains('hidden')) nextQuestion();
+      }
+    });
+  </script>
+</body>
+</html>
